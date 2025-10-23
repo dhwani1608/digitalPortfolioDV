@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dhwani Vyas | Creative Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/11.0.3/dom.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #00ff88;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.1s ease;
+            mix-blend-mode: difference;
+        }
+        
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+        }
+        
+        /* Animated Background */
+        .bg-animated {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .bg-animated::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(255, 0, 128, 0.1) 0%, transparent 50%);
+            animation: bgRotate 20s linear infinite;
+        }
+        
+        @keyframes bgRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Grid Pattern */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 136, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 136, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        /* Text Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { text-shadow: 0 0 10px #00ff88; }
+            25% { text-shadow: -2px 0 #ff0080, 2px 2px #00ff88; }
+            50% { text-shadow: 2px -2px #ff0080, -2px 2px #00ff88; }
+            75% { text-shadow: -2px 2px #ff0080, 2px -2px #00ff88; }
+        }
+        
+        /* Hero Section */
+        .hero-text {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 1;
+            font-weight: 700;
+            background: linear-gradient(45deg, #00ff88, #8a2be2, #ff0080);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Typing Effect */
+        .typing {
+            border-right: 2px solid #00ff88;
+            animation: blink 0.7s infinite;
+        }
+        
+        @keyframes blink {
+            50% { border-color: transparent; }
+        }
+        
+        /* Project Cards */
+        .project-card {
+            position: relative;
+            background: rgba(20, 20, 20, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 136, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: all 0.6s ease;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: #00ff88;
+            box-shadow: 0 20px 60px rgba(0, 255, 136, 0.3);
+        }
+        
+        /* Skill Pills */
+        .skill-pill {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .skill-pill:hover {
+            background: #00ff88;
+            color: #0a0a0a;
+            transform: scale(1.1);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+        
+        /* Skill Bar Styles */
+        .skill-bar-container {
+            position: relative;
+        }
+        
+        .skill-bar-bg {
+            position: relative;
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: visible;
+        }
+        
+        .skill-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 10px;
+            position: relative;
+            transition: width 1.5s ease-out;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+        
+        .skill-bar-pointer {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            background: white;
+            border: 3px solid currentColor;
+            border-radius: 50%;
+            transition: left 1.5s ease-out;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 25px rgba(255, 255, 255, 0.8);
+            }
+        }
+        
+        .skill-bar-container:hover .skill-bar-pointer {
+            transform: translate(-50%, -50%) scale(1.3);
+        }
+        
+        /* Terminal Style */
+        .terminal {
+            background: #1a1a1a;
+            border: 1px solid #00ff88;
+            border-radius: 10px;
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+        }
+        
+        .terminal-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 1rem;
+        }
+        
+        .terminal-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        
+        .terminal-btn.red { background: #ff5f56; }
+        .terminal-btn.yellow { background: #ffbd2e; }
+        .terminal-btn.green { background: #27c93f; }
+        
+        /* Floating Animation */
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Section Reveal */
+        .section-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        
+        .section-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Neon Button */
+        .neon-btn {
+            position: relative;
+            padding: 1rem 2rem;
+            background: transparent;
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .neon-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #00ff88;
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+        
+        .neon-btn:hover::before {
+            left: 0;
+        }
+        
+        .neon-btn:hover {
+            color: #0a0a0a;
+            box-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88;
+        }
+        
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff88, #8a2be2, #ff0080);
+            z-index: 9999;
+            transform-origin: left;
+        }
+        
+        /* Code Block */
+        .code-line {
+            color: #888;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .code-keyword { color: #ff0080; }
+        .code-string { color: #00ff88; }
+        .code-function { color: #8a2be2; }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor, .cursor-follower { display: none; }
+            .hero-text { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
+    <!-- Scroll Progress -->
+    <div class="scroll-indicator" id="scrollProgress"></div>
+    
+    <!-- Animated Background -->
+    <div class="bg-animated"></div>
+    <div class="grid-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-black/20 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold">
+                <span class="text-white">&lt;</span>
+                <span class="text-[#00ff88]">DV</span>
+                <span class="text-white">/&gt;</span>
+            </div>
+            <div class="hidden md:flex gap-8 font-mono text-sm">
+                <a href="#home" class="text-gray-400 hover:text-[#00ff88] transition">[home]</a>
+                <a href="#about" class="text-gray-400 hover:text-[#00ff88] transition">[about]</a>
+                <a href="#projects" class="text-gray-400 hover:text-[#00ff88] transition">[projects]</a>
+                <a href="#skills" class="text-gray-400 hover:text-[#00ff88] transition">[skills]</a>
+                <a href="#contact" class="text-gray-400 hover:text-[#00ff88] transition">[contact]</a>
+            </div>
+            <button id="menuBtn" class="md:hidden text-[#00ff88]">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed inset-0 z-40 bg-black/95 backdrop-blur-lg">
+        <div class="flex flex-col items-center justify-center h-full gap-8 font-mono">
+            <a href="#home" class="text-3xl text-gray-400 hover:text-[#00ff88] transition mobile-link">[home]</a>
+            <a href="#about" class="text-3xl text-gray-400 hover:text-[#00ff88] transition mobile-link">[about]</a>
+            <a href="#projects" class="text-3xl text-gray-400 hover:text-[#00ff88] transition mobile-link">[projects]</a>
+            <a href="#skills" class="text-3xl text-gray-400 hover:text-[#00ff88] transition mobile-link">[skills]</a>
+            <a href="#contact" class="text-3xl text-gray-400 hover:text-[#00ff88] transition mobile-link">[contact]</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center px-6">
+        <div class="max-w-7xl w-full z-10">
+            <div class="mb-8">
+                <p class="text-[#00ff88] font-mono mb-4 text-lg">// Welcome to my digital space</p>
+                <h1 class="hero-text glitch mb-6">DHWANI<br>VYAS</h1>
+                <p class="text-2xl md:text-4xl text-gray-400 font-mono mb-8">
+                    <span class="text-[#ff0080]">const</span> 
+                    <span class="text-white"> role = </span>
+                    <span class="text-[#00ff88] typing" id="typingText">"Developer"</span>
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap gap-4 mb-12">
+                <button onclick="location.href='#projects'" class="neon-btn">View Work</button>
+                <button onclick="location.href='#contact'" class="neon-btn border-[#ff0080] text-[#ff0080] hover:text-[#0a0a0a]">Get in Touch</button>
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="https://www.linkedin.com/in/dhwani-vyas-b97770284/" target="_blank" class="text-gray-400 hover:text-[#00ff88] transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="mailto:dhwani.vyas05@gmail.com" class="text-gray-400 hover:text-[#00ff88] transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                </a>
+                <a href="https://github.com/dhwani1608" target="_blank" class="text-gray-400 hover:text-[#00ff88] transition">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2">
+            <div class="w-6 h-10 border-2 border-[#00ff88] rounded-full flex justify-center p-2">
+                <div class="w-1 h-3 bg-[#00ff88] rounded-full animate-bounce"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-32 px-6">
+        <div class="max-w-6xl mx-auto z-10">
+            <div class="section-reveal">
+                <p class="text-[#00ff88] font-mono mb-4">// Get to know me</p>
+                <h2 class="text-5xl md:text-7xl font-bold mb-16">About_<span class="text-[#00ff88]">Me</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="section-reveal">
+                    <div class="terminal float">
+                        <div class="terminal-header">
+                            <div class="terminal-btn red"></div>
+                            <div class="terminal-btn yellow"></div>
+                            <div class="terminal-btn green"></div>
+                        </div>
+                        <div class="code-line">
+                            <span class="code-keyword">class</span> 
+                            <span class="code-function">Developer</span> {<br>
+                            &nbsp;&nbsp;<span class="code-keyword">constructor</span>() {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;this.name = <span class="code-string">"Dhwani Vyas"</span>;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;this.role = <span class="code-string">"CS Student"</span>;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;this.location = <span class="code-string">"Ahmedabad"</span>;<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;this.cgpa = <span class="code-string">9.76</span>;<br>
+                            &nbsp;&nbsp;}<br><br>
+                            &nbsp;&nbsp;<span class="code-function">skills</span>() {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">return</span> [<span class="code-string">"Web Dev"</span>, <span class="code-string">"AI/ML"</span>, <span class="code-string">"FinTech"</span>];<br>
+                            &nbsp;&nbsp;}<br>
+                            }
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-reveal space-y-6">
+                    <p class="text-xl text-gray-300 leading-relaxed">
+                        I'm a pre-final year Computer Science Engineering student at PDEU, passionate about building innovative solutions that make a difference. My journey in tech is driven by curiosity and a constant desire to learn.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-white/5 border border-[#00ff88]/20 p-4 rounded-lg hover:border-[#00ff88] transition">
+                            <p class="text-4xl font-bold text-[#00ff88] mb-2">9.76</p>
+                            <p class="text-gray-400 text-sm">Current CGPA</p>
+                        </div>
+                        <div class="bg-white/5 border border-[#ff0080]/20 p-4 rounded-lg hover:border-[#ff0080] transition">
+                            <p class="text-4xl font-bold text-[#ff0080] mb-2">10+</p>
+                            <p class="text-gray-400 text-sm">Projects Built</p>
+                        </div>
+                        <div class="bg-white/5 border border-[#8a2be2]/20 p-4 rounded-lg hover:border-[#8a2be2] transition">
+                            <p class="text-4xl font-bold text-[#8a2be2] mb-2">1st</p>
+                            <p class="text-gray-400 text-sm">Runner-up Breach'25</p>
+                        </div>
+                        <div class="bg-white/5 border border-[#00ff88]/20 p-4 rounded-lg hover:border-[#00ff88] transition">
+                            <p class="text-4xl font-bold text-[#00ff88] mb-2">2+</p>
+                            <p class="text-gray-400 text-sm">Leadership Roles</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-[#00ff88] mb-4">Current Roles</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#00ff88]">▹</span> Web Dev Head @ ACM-W PDEU
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#00ff88]">▹</span> AI/ML Committee @ ACM-W PDEU
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="text-[#00ff88]">▹</span> Technical Core @ GeeksForGeeks PDEU
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="relative py-32 px-6">
+        <div class="max-w-7xl mx-auto z-10">
+            <div class="section-reveal mb-16">
+                <p class="text-[#00ff88] font-mono mb-4">// Some things I've built</p>
+                <h2 class="text-5xl md:text-7xl font-bold">Featured_<span class="text-[#00ff88]">Projects</span></h2>
+            </div>
+            
+            <div class="space-y-24">
+                <!-- Project 1 -->
+                <div class="section-reveal grid md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="project-card p-8">
+                            <p class="text-[#00ff88] font-mono text-sm mb-2">01 / Featured Project</p>
+                            <h3 class="text-3xl font-bold mb-4">ProTract</h3>
+                            <div class="bg-black/50 p-4 rounded-lg mb-6">
+                                <p class="text-gray-300 leading-relaxed">
+                                    AI-powered web application detecting fraudulent Ethereum transactions in real-time. Analyzes on-chain data using SVM classification to distinguish legitimate vs malicious transactions.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="skill-pill">Next.js</span>
+                                <span class="skill-pill">AI/ML</span>
+                                <span class="skill-pill">Web3.js</span>
+                                <span class="skill-pill">SVM</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[#ff0080]">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                                <span class="font-mono">1st Runner-up @ Breach'25</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="aspect-video bg-gradient-to-br from-[#00ff88]/20 to-[#8a2be2]/20 rounded-lg border border-[#00ff88]/30 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-[#00ff88]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="section-reveal grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="aspect-video bg-gradient-to-br from-[#ff0080]/20 to-[#8a2be2]/20 rounded-lg border border-[#ff0080]/30 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-[#ff0080]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="project-card p-8">
+                            <p class="text-[#ff0080] font-mono text-sm mb-2">02 / Featured Project</p>
+                            <h3 class="text-3xl font-bold mb-4">SoulBuddy</h3>
+                            <div class="bg-black/50 p-4 rounded-lg mb-6">
+                                <p class="text-gray-300 leading-relaxed">
+                                    AI-powered chatbot providing real-time horoscope generation. Integrated Langflow with database support for scalable backend architecture with an interactive Streamlit frontend.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="skill-pill">Datastax</span>
+                                <span class="skill-pill">Langflow</span>
+                                <span class="skill-pill">Streamlit</span>
+                                <span class="skill-pill">AI</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[#8a2be2]">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/></svg>
+                                <span class="font-mono">HACKONAUT'25, Mumbai</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="section-reveal grid md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1">
+                        <div class="project-card p-8">
+                            <p class="text-[#8a2be2] font-mono text-sm mb-2">03 / Featured Project</p>
+                            <h3 class="text-3xl font-bold mb-4">Deaf & Mute Communication</h3>
+                            <div class="bg-black/50 p-4 rounded-lg mb-6">
+                                <p class="text-gray-300 leading-relaxed">
+                                    Web platform helping deaf and mute individuals communicate in their native language. Generated ML model for text-to-sign conversion using web scraping for sign language data.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="skill-pill">Next.js</span>
+                                <span class="skill-pill">Machine Learning</span>
+                                <span class="skill-pill">Web Scraping</span>
+                                <span class="skill-pill">Accessibility</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-[#00ff88]">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3z"/></svg>
+                                <span class="font-mono">Smart India Hackathon 2024</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <div class="aspect-video bg-gradient-to-br from-[#8a2be2]/20 to-[#00ff88]/20 rounded-lg border border-[#8a2be2]/30 flex items-center justify-center">
+                            <svg class="w-24 h-24 text-[#8a2be2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-32 px-6">
+        <div class="max-w-7xl mx-auto z-10">
+            <div class="section-reveal mb-16">
+                <p class="text-[#00ff88] font-mono mb-4">// My technical arsenal</p>
+                <h2 class="text-5xl md:text-7xl font-bold">Tech_<span class="text-[#00ff88]">Stack</span></h2>
+            </div>
+            
+            <!-- Skill Bars -->
+            <div class="section-reveal mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-[#00ff88]">Programming Languages</h3>
+                <div class="space-y-6">
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">C++</span>
+                            <span class="text-[#00ff88] font-mono">100%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="100" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="100"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Python</span>
+                            <span class="text-[#00ff88] font-mono">88%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="88" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="88"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">JavaScript</span>
+                            <span class="text-[#00ff88] font-mono">90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="90" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Java</span>
+                            <span class="text-[#ff0080] font-mono">80%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="80" style="background: linear-gradient(90deg, #ff0080, #cc0066);"></div>
+                            <div class="skill-bar-pointer" data-position="80"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Kotlin</span>
+                            <span class="text-[#8a2be2] font-mono">50%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="50" style="background: linear-gradient(90deg, #8a2be2, #6a1bb8);"></div>
+                            <div class="skill-bar-pointer" data-position="50"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">R</span>
+                            <span class="text-[#8a2be2] font-mono">75%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="75" style="background: linear-gradient(90deg, #8a2be2, #6a1bb8);"></div>
+                            <div class="skill-bar-pointer" data-position="75"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-reveal mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-[#ff0080]">Frameworks & Libraries</h3>
+                <div class="space-y-6">
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">React / Next.js</span>
+                            <span class="text-[#00ff88] font-mono">90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="90" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Tailwind CSS</span>
+                            <span class="text-[#00ff88] font-mono">92%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="92" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="92"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Streamlit</span>
+                            <span class="text-[#ff0080] font-mono">75%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="75" style="background: linear-gradient(90deg, #ff0080, #cc0066);"></div>
+                            <div class="skill-bar-pointer" data-position="75"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-reveal mb-16">
+                <h3 class="text-2xl font-bold mb-8 text-[#8a2be2]">Cloud & Databases</h3>
+                <div class="space-y-6">
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">MongoDB</span>
+                            <span class="text-[#00ff88] font-mono">90%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="90" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">MySQL</span>
+                            <span class="text-[#00ff88] font-mono">100%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="100" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="100"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">AWS</span>
+                            <span class="text-[#ff0080] font-mono">75%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="75" style="background: linear-gradient(90deg, #ff0080, #cc0066);"></div>
+                            <div class="skill-bar-pointer" data-position="75"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Firebase</span>
+                            <span class="text-[#8a2be2] font-mono">80%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="80" style="background: linear-gradient(90deg, #8a2be2, #6a1bb8);"></div>
+                            <div class="skill-bar-pointer" data-position="80"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-reveal">
+                <h3 class="text-2xl font-bold mb-8 text-[#00ff88]">Tools & Technologies</h3>
+                <div class="space-y-6">
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Git / GitHub</span>
+                            <span class="text-[#00ff88] font-mono">90</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="90" style="background: linear-gradient(90deg, #00ff88, #00cc6a);"></div>
+                            <div class="skill-bar-pointer" data-position="90"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Figma</span>
+                            <span class="text-[#ff0080] font-mono">75%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="75" style="background: linear-gradient(90deg, #ff0080, #cc0066);"></div>
+                            <div class="skill-bar-pointer" data-position="75"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Langflow</span>
+                            <span class="text-[#8a2be2] font-mono">78%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="78" style="background: linear-gradient(90deg, #8a2be2, #6a1bb8);"></div>
+                            <div class="skill-bar-pointer" data-position="78"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-lg font-semibold">Tableau / Power BI</span>
+                            <span class="text-[#8a2be2] font-mono">72%</span>
+                        </div>
+                        <div class="skill-bar-bg">
+                            <div class="skill-bar-fill" data-width="72" style="background: linear-gradient(90deg, #8a2be2, #6a1bb8);"></div>
+                            <div class="skill-bar-pointer" data-position="72"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expertise Areas -->
+            <div class="section-reveal mt-24 grid md:grid-cols-3 gap-6">
+                <div class="bg-gradient-to-br from-[#00ff88]/10 to-transparent border border-[#00ff88]/30 p-8 rounded-lg">
+                    <h4 class="text-2xl font-bold mb-3 text-[#00ff88]">Web Development</h4>
+                    <p class="text-gray-400">Building responsive, performant web applications with modern frameworks and best practices.</p>
+                </div>
+                <div class="bg-gradient-to-br from-[#ff0080]/10 to-transparent border border-[#ff0080]/30 p-8 rounded-lg">
+                    <h4 class="text-2xl font-bold mb-3 text-[#ff0080]">AI/ML</h4>
+                    <p class="text-gray-400">Developing intelligent systems with machine learning models for real-world applications.</p>
+                </div>
+                <div class="bg-gradient-to-br from-[#8a2be2]/10 to-transparent border border-[#8a2be2]/30 p-8 rounded-lg">
+                    <h4 class="text-2xl font-bold mb-3 text-[#8a2be2]">FinTech</h4>
+                    <p class="text-gray-400">Creating secure financial technology solutions with blockchain and data analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-32 px-6">
+        <div class="max-w-4xl mx-auto z-10 text-center">
+            <div class="section-reveal">
+                <p class="text-[#00ff88] font-mono mb-4">// Let's build something amazing</p>
+                <h2 class="text-5xl md:text-7xl font-bold mb-8">Get_<span class="text-[#00ff88]">In_Touch</span></h2>
+                <p class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto">
+                    I'm always open to discussing new projects, creative ideas, or opportunities to collaborate. 
+                    Whether you want to chat about tech or just say hi, my inbox is always open!
+                </p>
+            </div>
+
+            <div class="section-reveal grid md:grid-cols-3 gap-6 mb-12">
+                <a href="mailto:dhwani.vyas05@gmail.com" class="bg-white/5 border border-white/10 p-6 rounded-lg hover:border-[#00ff88] hover:bg-[#00ff88]/5 transition group">
+                    <div class="w-12 h-12 bg-[#00ff88]/20 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-[#00ff88] transition">
+                        <svg class="w-6 h-6 text-[#00ff88] group-hover:text-black transition" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-white">Email</h3>
+                    <p class="text-sm text-gray-400 font-mono">dhwani.vyas05@gmail.com</p>
+                </a>
+
+                <a href="https://www.linkedin.com/in/dhwani-vyas-b97770284/" target="_blank" class="bg-white/5 border border-white/10 p-6 rounded-lg hover:border-[#ff0080] hover:bg-[#ff0080]/5 transition group">
+                    <div class="w-12 h-12 bg-[#ff0080]/20 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-[#ff0080] transition">
+                        <svg class="w-6 h-6 text-[#ff0080] group-hover:text-black transition" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-white">LinkedIn</h3>
+                    <p class="text-sm text-gray-400 font-mono">Connect with me</p>
+                </a>
+
+                <a href="tel:+917621092186" class="bg-white/5 border border-white/10 p-6 rounded-lg hover:border-[#8a2be2] hover:bg-[#8a2be2]/5 transition group">
+                    <div class="w-12 h-12 bg-[#8a2be2]/20 rounded-lg flex items-center justify-center mx-auto mb-4 group-hover:bg-[#8a2be2] transition">
+                        <svg class="w-6 h-6 text-[#8a2be2] group-hover:text-black transition" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-bold mb-2 text-white">Phone</h3>
+                    <p class="text-sm text-gray-400 font-mono">+91 7621092186</p>
+                </a>
+            </div>
+
+            <div class="section-reveal">
+                <a href="mailto:dhwani.vyas05@gmail.com" class="neon-btn inline-block">
+                    Send Message
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative border-t border-white/10 py-12 px-6">
+        <div class="max-w-7xl mx-auto z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="text-center md:text-left">
+                    <p class="text-2xl font-bold mb-2">
+                        <span class="text-white">&lt;</span>
+                        <span class="text-[#00ff88]">Dhwani Vyas</span>
+                        <span class="text-white">/&gt;</span>
+                    </p>
+                    <p class="text-gray-400 font-mono text-sm">Building the future, one line at a time.</p>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="https://www.linkedin.com/in/dhwani-vyas-b97770284/" target="_blank" class="text-gray-400 hover:text-[#00ff88] transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    </a>
+                    <a href="mailto:dhwani.vyas05@gmail.com" class="text-gray-400 hover:text-[#00ff88] transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 5.712v-9.458l4.623 3.746zm-4.141-5.929h19.035l-9.517 7.713-9.518-7.713zm5.694 7.188l3.824 3.099 3.83-3.104 5.612 6.817h-18.779l5.513-6.812zm9.208-1.264l4.616-3.741v9.348l-4.616-5.607z"/></svg>
+                    </a>
+                    <a href="https://github.com/dhwani1608" target="_blank" class="text-gray-400 hover:text-[#00ff88] transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-gray-500 font-mono text-sm">
+                    © 2025 Dhwani Vyas. Designed & Built with 
+                    <span class="text-[#ff0080]">❤</span> 
+                    and lots of 
+                    <span class="text-[#00ff88]">☕</span>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        
+        let mouseX = 0, mouseY = 0;
+        let followerX = 0, followerY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX + 'px';
+            cursor.style.top = mouseY + 'px';
+        });
+        
+        function animateFollower() {
+            followerX += (mouseX - followerX) * 0.1;
+            followerY += (mouseY - followerY) * 0.1;
+            follower.style.left = followerX + 'px';
+            follower.style.top = followerY + 'px';
+            requestAnimationFrame(animateFollower);
+        }
+        animateFollower();
+
+        // Scroll Progress
+        window.addEventListener('scroll', () => {
+            const scrollProgress = document.getElementById('scrollProgress');
+            const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+            const scrolled = window.scrollY;
+            scrollProgress.style.width = (scrolled / scrollable) * 100 + '%';
+        });
+
+        // Typing Effect
+        const roles = ['Developer', 'Designer', 'Problem Solver', 'Tech Enthusiast'];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typingText');
+        
+        function typeRole() {
+            const currentRole = roles[roleIndex];
+            
+            if (isDeleting) {
+                typingElement.textContent = '"' + currentRole.substring(0, charIndex - 1) + '"';
+                charIndex--;
+            } else {
+                typingElement.textContent = '"' + currentRole.substring(0, charIndex + 1) + '"';
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentRole.length) {
+                setTimeout(() => isDeleting = true, 2000);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+            }
+            
+            const typingSpeed = isDeleting ? 50 : 100;
+            setTimeout(typeRole, typingSpeed);
+        }
+        
+        setTimeout(typeRole, 1000);
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for Reveal Animations
+        const revealElements = document.querySelectorAll('.section-reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Interactive Cursor Effects
+        const interactiveElements = document.querySelectorAll('a, button, .project-card, .skill-pill');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(1.5)';
+                follower.style.transform = 'scale(1.5)';
+            });
+            el.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                follower.style.transform = 'scale(1)';
+            });
+        });
+
+        // Animate Skill Bars on Scroll
+        const skillBars = document.querySelectorAll('.skill-bar-fill');
+        const skillPointers = document.querySelectorAll('.skill-bar-pointer');
+        
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fill = entry.target;
+                    const width = fill.getAttribute('data-width');
+                    const container = fill.parentElement;
+                    const pointer = container.querySelector('.skill-bar-pointer');
+                    
+                    // Animate fill
+                    setTimeout(() => {
+                        fill.style.width = width + '%';
+                        
+                        // Animate pointer
+                        if (pointer) {
+                            pointer.style.left = width + '%';
+                            // Set pointer color based on gradient
+                            const bgGradient = fill.style.background;
+                            if (bgGradient.includes('#00ff88')) {
+                                pointer.style.borderColor = '#00ff88';
+                            } else if (bgGradient.includes('#ff0080')) {
+                                pointer.style.borderColor = '#ff0080';
+                            } else if (bgGradient.includes('#8a2be2')) {
+                                pointer.style.borderColor = '#8a2be2';
+                            }
+                        }
+                    }, 200);
+                    
+                    skillObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        skillBars.forEach(bar => skillObserver.observe(bar));
+    </script>
+</body>
+</html>
